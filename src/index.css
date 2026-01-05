@@ -62,9 +62,8 @@ h1{
   border-radius: 25px;
   border: 1px solid rgba(255, 255, 255, 0.9);
   background: rgba(255, 255, 255, 0.1);
-  /* make input responsive and constrained */
-  width: min(90%, 420px);
 }
+
 
 ::placeholder{
   color: #f8f8f8;
@@ -97,59 +96,81 @@ h1{
   font-weight: 700;
 }
 
-/* Responsive adjustments */
-@media (max-width: 900px) {
-  h1 { font-size: 4.5rem; }
-  p { font-size: 1.5rem; }
-  .container{ top: 6%; }
-  .app input{ width: min(92%, 380px); }
+/* Responsive Design */
+
+/* Tablet and below (768px and down) */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 4rem;
+  }
+
+  p {
+    font-size: 1.2rem;
+  }
+
+  .container {
+    max-width: 90%;
+    padding: 0 0.5rem;
+  }
+
+  .app input {
+    width: 90%;
+    max-width: 400px;
+    font-size: 1rem;
+  }
+
+  .app .description {
+    right: -85%;
+  }
+
+  .app .bottom {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .app .bottom > div {
+    padding: 0.5rem 0;
+  }
 }
 
-@media (max-width: 600px) {
-  /* stack top elements vertically and center */
-  .app .top{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
+/* Mobile (480px and down) */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 3rem;
   }
 
-  /* description was rotated on desktop; show as normal text on mobile */
-  .app .description{
-    position: static;
-    transform: none;
-    right: 0;
-    margin-top: 0.25rem;
-    order: 3;
+  p {
+    font-size: 1rem;
   }
 
-  .app .location p{ font-size: 1.6rem; }
-  .temp h1{ font-size: 3rem; }
-
-  /* bottom section stacks vertically on small screens */
-  .app .bottom{
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem;
+  .app .search {
+    padding: 0.5rem;
   }
 
-  .app input{
+  .app input {
     width: 95%;
     padding: 0.6rem 1rem;
+    font-size: 0.9rem;
   }
-}
 
-@media (max-width: 380px) {
-  .temp h1{ font-size: 2.4rem; }
-  p{ font-size: 1.2rem; }
-  .app input{ padding: 0.5rem 0.75rem; }
-}
+  .container {
+    top: 5%;
+    height: 80%;
+  }
 
-.status-message{
-  padding: 0 1rem;
-}
+  .app .description {
+    position: static;
+    transform: none;
+    text-align: center;
+    margin-top: 1rem;
+  }
 
-.status-message.error{
-  color: crimson;
+  .app .bottom {
+    padding: 1rem;
+  }
+
+  .bold {
+    font-size: 1.2rem;
+  }
 }

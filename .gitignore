@@ -26,4 +26,11 @@ dist-ssr
 # dotenv files
 .env
 .env.local
-.env.local
+
+# Android build files
+android-app/.gradle/
+android-app/app/build/
+android-app/build/
+android-app/local.properties
+*.apk
+*.aab
