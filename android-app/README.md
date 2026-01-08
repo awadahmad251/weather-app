@@ -1,145 +1,170 @@
-# Weather App - Android (Java)
+# Weather App - Android Application
 
-This is the Android mobile version of the Weather React App, converted to native Java.
+A comprehensive Android weather application built with Java that demonstrates modern Android development practices and core Android SDK features.
 
-## 📱 Features
+## 📱 Application Overview
 
-- Search for weather by city name
-- Display current temperature in Celsius
-- Show weather description (Sunny, Cloudy, Rain, etc.)
-- Display "Feels Like" temperature
-- Show humidity percentage
-- Display wind speed in MPH
-- Beautiful sunset gradient background
+This app allows users to track weather conditions for multiple cities, featuring a clean Material Design interface with theme support, user authentication, and persistent data storage.
 
-## 🛠️ Technology Stack
+## ✨ Features Implemented
 
-- **Language:** Java
-- **Min SDK:** 24 (Android 7.0)
-- **Target SDK:** 34 (Android 14)
-- **HTTP Client:** Volley
-- **JSON Parsing:** org.json (built-in)
-- **API:** OpenWeatherMap API
+### 1. Theme Management (Section 1)
+- **Three distinct themes**: Light, Dark, and Ocean Blue
+- **Dynamic theme switching** at runtime without app restart
+- Themes defined in `themes.xml` with custom color palettes
+- `ThemeManager` utility class handles theme application across all activities
 
-## 📁 Project Structure
+### 2. User Authentication & State Management (Section 2)
+- **Login screen** with username/password validation
+- **Guest mode** for quick access
+- User session persistence using `SharedPreferences`
+- Login state maintained across app restarts
+- Logout functionality from main menu
+
+### 3. Web Services & API Integration (Section 3)
+- **OpenWeatherMap REST API** integration
+- Asynchronous HTTP requests using **Volley** library
+- JSON parsing with `org.json` package
+- Error handling for network failures and invalid responses
+- Pull-to-refresh for data updates
+
+### 4. Local Data Persistence - SQLite (Section 4)
+- **SQLite database** for storing weather data locally
+- `DatabaseHelper` class with singleton pattern
+- Full CRUD operations (Create, Read, Update, Delete)
+- Automatic data sync between API and local storage
+- Offline support using cached data
+
+### 5. Adapter Implementation (Section 5)
+- **Custom RecyclerView Adapter** (`WeatherAdapter`)
+- ViewHolder pattern for efficient view recycling
+- Click listeners for item interactions
+- Long-press context menu support
+- Weather icon selection based on conditions
+
+### 6. Menu Implementation & Navigation (Section 6)
+- **Options Menu** (toolbar): Refresh, Settings, Change Theme, Logout
+- **Context Menu**: Long-press on weather items for quick actions
+- **Popup Menu**: Additional options per weather card
+- Intent-based navigation between activities
+- Data passing via Intent extras
+
+### 7. WebView Integration (Section 7)
+- **In-app browser** for viewing detailed weather information
+- JavaScript enabled for interactive content
+- Progress indicator during page load
+- Navigation to weather forecast and radar pages
+
+### 8. Input Controls & UI Interaction (Section 8)
+- **EditText**: City name input with validation
+- **Spinner**: Theme selection dropdown in settings
+- **Switch**: Toggle notifications on/off
+- **Buttons**: Login, add city, clear data actions
+- **FloatingActionButton**: Quick city addition
+- **SwipeRefreshLayout**: Pull-to-refresh gesture
+
+### 9. Activity Lifecycle & State Management (Section 9)
+- Proper lifecycle method implementations
+- State preservation during configuration changes
+- `onSaveInstanceState` / `onRestoreInstanceState` usage
+- Logging of lifecycle events for debugging
+- Activity recreation handling
+
+## 📂 Project Structure
 
 ```
-android-app/
-├── app/
-│   ├── src/main/
-│   │   ├── java/com/weather/app/
-│   │   │   └── MainActivity.java          # Main activity with weather logic
-│   │   ├── res/
-│   │   │   ├── layout/
-│   │   │   │   └── activity_main.xml      # Main UI layout
-│   │   │   ├── drawable/
-│   │   │   │   ├── search_background.xml   # Search bar styling
-│   │   │   │   ├── bottom_container_background.xml  # Bottom card styling
-│   │   │   │   └── sunset_background.xml   # Gradient background
-│   │   │   ├── values/
-│   │   │   │   ├── colors.xml
-│   │   │   │   ├── strings.xml
-│   │   │   │   └── themes.xml
-│   │   │   └── xml/
-│   │   │       ├── backup_rules.xml
-│   │   │       └── data_extraction_rules.xml
-│   │   └── AndroidManifest.xml
-│   ├── build.gradle
-│   └── proguard-rules.pro
-├── build.gradle
-├── settings.gradle
-└── gradle.properties
+app/
+├── src/main/
+│   ├── java/com/weather/app/
+│   │   ├── LoginActivity.java         # User authentication
+│   │   ├── MainActivity.java          # City list with weather
+│   │   ├── WeatherDetailActivity.java # Detailed weather view
+│   │   ├── WebViewActivity.java       # In-app browser
+│   │   ├── SettingsActivity.java      # App settings
+│   │   ├── WeatherData.java           # Data model
+│   │   ├── WeatherAdapter.java        # RecyclerView adapter
+│   │   ├── WeatherApiService.java     # API integration
+│   │   ├── DatabaseHelper.java        # SQLite operations
+│   │   ├── PreferenceManager.java     # SharedPreferences helper
+│   │   └── ThemeManager.java          # Theme utilities
+│   └── res/
+│       ├── layout/                    # XML layouts
+│       ├── menu/                      # Menu definitions
+│       ├── values/                    # Strings, colors, themes
+│       └── drawable/                  # Vector icons
+└── build.gradle                       # Dependencies
 ```
 
-## 🚀 How to Build and Run
+## 🧭 Navigation Flow
 
-### Option 1: Using Android Studio (Recommended)
-
-1. **Install Android Studio** from https://developer.android.com/studio
-
-2. **Open the project:**
-   - Launch Android Studio
-   - Click "Open" and select the `android-app` folder
-
-3. **Sync Gradle:**
-   - Android Studio will automatically sync Gradle dependencies
-   - Wait for the sync to complete
-
-4. **Run on Device/Emulator:**
-   - Connect your Android phone via USB (enable USB debugging)
-   - Or create an Android Emulator in AVD Manager
-   - Click the green "Run" button (▶️)
-
-### Option 2: Using Command Line
-
-```bash
-# Navigate to the android-app directory
-cd android-app
-
-# Build the APK
-./gradlew assembleDebug
-
-# The APK will be at: app/build/outputs/apk/debug/app-debug.apk
+```
+LoginActivity (Launcher)
+    │
+    ├── [Login/Guest] → MainActivity
+    │                       │
+    │                       ├── [Item Click] → WeatherDetailActivity
+    │                       │                       │
+    │                       │                       └── [View More] → WebViewActivity
+    │                       │
+    │                       ├── [Menu: Settings] → SettingsActivity
+    │                       │
+    │                       └── [Menu: Logout] → LoginActivity
+    │
+    └── (Already logged in) → MainActivity
 ```
 
-## 📲 Installing the APK
+## 🛠️ Technologies Used
 
-1. Transfer the APK file to your Android phone
-2. Enable "Install from Unknown Sources" in Settings
-3. Open the APK file and tap "Install"
+- **Language**: Java
+- **Min SDK**: 24 (Android 7.0)
+- **Target SDK**: 34 (Android 14)
+- **HTTP Client**: Volley
+- **UI Components**: Material Components, RecyclerView, CardView
+- **Database**: SQLite
+- **Preferences**: SharedPreferences
+- **Build System**: Gradle
 
-## 🔧 Configuration
+## 🔑 API Information
 
-The API key is already configured in `MainActivity.java`:
-```java
-private static final String API_KEY = "9bdd701fc9c97f288504adabeefb86fb";
+The app uses the **OpenWeatherMap API** for weather data:
+- Endpoint: `https://api.openweathermap.org/data/2.5/weather`
+- Data includes: temperature, humidity, wind speed, pressure, conditions
+
+## 📦 Dependencies
+
+```gradle
+implementation 'com.android.volley:volley:1.2.1'
+implementation 'androidx.recyclerview:recyclerview:1.3.2'
+implementation 'androidx.cardview:cardview:1.0.0'
+implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+implementation 'com.google.android.material:material:1.11.0'
 ```
 
-## 📸 App Preview
+## 🚀 Building the App
 
-The app features:
-- A search bar at the top to enter city names
-- Large temperature display
-- Weather condition description
-- Bottom card showing:
-  - Feels Like temperature
-  - Humidity percentage
-  - Wind Speed
+1. Ensure Java 17 is installed
+2. Set `JAVA_HOME` to Java 17 path
+3. Run: `./gradlew assembleDebug`
+4. APK location: `app/build/outputs/apk/debug/app-debug.apk`
 
-## 🎨 Design
+## 📋 Assignment Requirements Coverage
 
-The design matches the original React web app:
-- Sunset gradient background
-- Semi-transparent overlay
-- Rounded search input
-- Glassmorphism-style bottom card
-- White text for visibility
+| Section | Requirement | Implementation |
+|---------|-------------|----------------|
+| 1 | Theme Management | ✅ 3 themes with runtime switching |
+| 2 | User State/Auth | ✅ Login, guest mode, SharedPreferences |
+| 3 | Web Services/API | ✅ Volley + OpenWeatherMap API |
+| 4 | Local Persistence | ✅ SQLite with full CRUD |
+| 5 | Adapter | ✅ Custom RecyclerView adapter |
+| 6 | Menus & Navigation | ✅ Options, Context, Popup menus |
+| 7 | WebView | ✅ In-app browser for weather info |
+| 8 | Input Controls | ✅ EditText, Spinner, Switch, Buttons |
+| 9 | Lifecycle | ✅ State preservation, lifecycle logging |
 
-## ⚠️ Requirements
+## 👤 Author
 
-- Android 7.0 (API 24) or higher
-- Internet connection for weather data
+Weather App Android Implementation
 
-## 📝 Notes for Your Professor
+## 📄 License
 
-This Android app is a complete conversion of the React web application to native Java:
-
-| React Web App | Android Java App |
-|---------------|------------------|
-| `axios` for HTTP | `Volley` library |
-| `useState` hooks | Instance variables |
-| JSX components | XML layouts |
-| CSS styling | Drawable XML + themes |
-| `onKeyPress` event | `OnEditorActionListener` |
-
-The core functionality remains identical:
-1. User enters a city name
-2. App calls OpenWeatherMap API
-3. Temperature is converted from Kelvin to Celsius
-4. Weather data is displayed in a clean UI
-
----
-
-**Created:** January 2026  
-**Original:** React + Vite Web App  
-**Converted to:** Native Android (Java)
+This project is for educational purposes.

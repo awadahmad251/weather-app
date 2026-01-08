@@ -14,19 +14,46 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.WeatherApp"
+        android:theme="@style/Theme.WeatherApp.Light"
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         
+        <!-- Splash/Login Activity - Entry Point -->
         <activity
-            android:name=".MainActivity"
+            android:name=".LoginActivity"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:theme="@style/Theme.WeatherApp.Light">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        
+        <!-- Main Activity - Weather List -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize" />
+        
+        <!-- Weather Detail Activity -->
+        <activity
+            android:name=".WeatherDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+        
+        <!-- WebView Activity -->
+        <activity
+            android:name=".WebViewActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+        
+        <!-- Settings Activity -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+            
     </application>
 
 </manifest>

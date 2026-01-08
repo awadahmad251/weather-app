@@ -1,14 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+    <!-- Base Colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     
-    <!-- Weather App Colors -->
+    <!-- Light Theme Colors -->
+    <color name="primary_light">#FF6200EE</color>
+    <color name="primary_variant_light">#FF3700B3</color>
+    <color name="secondary_light">#FF03DAC6</color>
+    <color name="secondary_variant_light">#FF018786</color>
+    <color name="background_light">#FFFAFAFA</color>
+    <color name="text_primary_light">#DE000000</color>
+    <color name="text_secondary_light">#8A000000</color>
+    
+    <!-- Dark Theme Colors -->
+    <color name="primary_dark">#FFBB86FC</color>
+    <color name="primary_variant_dark">#FF3700B3</color>
+    <color name="secondary_dark">#FF03DAC6</color>
+    <color name="secondary_variant_dark">#FF03DAC6</color>
+    <color name="background_dark">#FF121212</color>
+    <color name="text_primary_dark">#FFFFFFFF</color>
+    <color name="text_secondary_dark">#B3FFFFFF</color>
+    
+    <!-- Ocean Theme Colors -->
+    <color name="primary_ocean">#FF0077B6</color>
+    <color name="primary_variant_ocean">#FF023E8A</color>
+    <color name="secondary_ocean">#FF00B4D8</color>
+    <color name="secondary_variant_ocean">#FF0096C7</color>
+    <color name="background_ocean">#FFCAF0F8</color>
+    
+    <!-- Card Colors -->
+    <color name="card_background_light">#FFFFFFFF</color>
+    <color name="card_background_dark">#FF1E1E1E</color>
+    
+    <!-- Weather condition colors -->
+    <color name="sunny">#FFFFC107</color>
+    <color name="cloudy">#FF90A4AE</color>
+    <color name="rainy">#FF42A5F5</color>
+    <color name="snowy">#FFE3F2FD</color>
+    
+    <!-- Transparent overlays -->
     <color name="transparent_black">#66000000</color>
     <color name="transparent_white">#33FFFFFF</color>
 </resources>
